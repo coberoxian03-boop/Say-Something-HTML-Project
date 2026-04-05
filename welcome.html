@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Say something</title>
+  <style>
+    body {
+      font-family: 'Franklin Gothic';
+      background-color: white;
+      margin-left: 2cm;
+      margin-right: 2cm;
+    }
+
+    .container {
+      display: flex;
+      align-items: center;
+    }
+
+    img {
+      width: 100px;
+      height: 100px;
+      margin-right: 20px;
+    }
+
+    h1 {
+      font-size: 2em;
+      color: black;
+    }
+
+    .button-row {
+      display: flex;
+      align-items: center;
+      margin-top: 10px;
+    }
+
+    button, .link-button {
+      padding: 5px 10px;
+      font-size: 18px;
+      border: 2px solid darkred;
+      cursor: pointer;
+      transition: transform 0.1s ease;
+      margin-right: 0.5cm;
+      background-color: rgb(254, 200, 181);
+      white-space: nowrap;
+      border-radius: 25px;
+      border-top-right-radius: 5px;
+      text-decoration: none;
+      color: black;
+      display: inline-block;
+    }
+
+    button:active, .link-button:active {
+      transform: scale(0.9);
+    }
+
+    .love-text {
+      margin-left: 15cm;
+      font-size: 20px;
+      font-weight: bold;
+      color: darkred;
+    }
+
+    .formbox {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-top: 30px;
+    }
+
+    .formbox input[type="text"] {
+      width: 80%;
+      height: 60px;
+      font-size: 20px;
+      padding: 10px;
+      border: 2px solid darkred;
+      border-radius: 10px;
+      box-shadow: 0 0 6px black;
+    }
+
+    .formbox button {
+      align-self: flex-end;
+      width: 150px;
+      margin-top: 15px;
+      font-size: 18px;
+      padding: 10px;
+      border-radius: 10px;
+      background-color: rgb(254, 200, 181);
+      border: 2px solid darkred;
+      cursor: pointer;
+      margin-right: 100px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <img src="https://logowik.com/content/uploads/images/chat3893.logowik.com.webp" alt="Logo">
+    <h1>Say something</h1>
+  </div>
+  <hr>
+
+  <div class="button-row">
+    <button>Ask Me</button>
+    <button>Answer Me</button>
+    <a href="messages.html" class="link-button">Messages</a>
+    <p class="love-text">WELCOME</p>
+  </div>
+
+  <hr><br><br>
+  
+  <div class="formbox">
+    <form id="messageForm">
+      <input type="text" placeholder="What's up?" name="Message" required>
+      <button type="submit">Submit</button>
+    </form>
+  </div>
+
+  <script>
+    // Save message to localStorage when submitted
+    document.getElementById("messageForm").addEventListener("submit", function(e) {
+      e.preventDefault(); // prevent page reload
+      const msg = this.Message.value;
+      let messages = JSON.parse(localStorage.getItem("messages")) || [];
+      messages.push(msg);
+      localStorage.setItem("messages", JSON.stringify(messages));
+      this.reset();
+      alert("✅ Message submitted! Check the Messages page.");
+    });
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Say something</title>
+  <style>
+    body {
+      font-family: 'Franklin Gothic';
+      background-color: white;
+      margin-left: 2cm;
+      margin-right: 2cm;
+    }
+
+    .container {
+      display: flex;
+      align-items: center;
+    }
+
+    img {
+      width: 100px;
+      height: 100px;
+      margin-right: 20px;
+    }
+
+    h1 {
+      font-size: 2em;
+      color: black;
+    }
+
+    .button-row {
+      display: flex;
+      align-items: center;
+      margin-top: 10px;
+    }
+
+    button, .link-button {
+      padding: 5px 10px;
+      font-size: 18px;
+      border: 2px solid darkred;
+      cursor: pointer;
+      transition: transform 0.1s ease;
+      margin-right: 0.5cm;
+      background-color: rgb(254, 200, 181);
+      white-space: nowrap;
+      border-radius: 25px;
+      border-top-right-radius: 5px;
+      text-decoration: none;
+      color: black;
+      display: inline-block;
+    }
+
+    button:active, .link-button:active {
+      transform: scale(0.9);
+    }
+
+    .love-text {
+      margin-left: 15cm;
+      font-size: 20px;
+      font-weight: bold;
+      color: darkred;
+    }
+
+    .gif {
+      width: 600px;
+      height: 600px;
+      object-fit: cover;
+      margin-top: -3.5cm;
+      margin-left: 1cm;
+      position: relative;
+      z-index: 0;
+    }
+
+    .button-row {
+      position: relative;
+      z-index: 1;
+    }
+
+    .form-row {
+      display: flex;
+      align-items: center;
+      margin-top: 5px;
+    }
+
+    .form-row input {
+      padding: 8px;
+      font-size: 16px;
+      margin-right: 10px;
+    }
+
+    .form-row button {
+      padding: 8px 12px;
+      font-size: 16px;
+      border: 2px solid darkred;
+      background-color: rgb(249, 194, 203);
+      cursor: pointer;
+      border-radius: 20px;
+      border-top-right-radius: 5px;
+    }
+
+    .video-form-container {
+      display: flex;
+      align-items: flex-start;
+      margin-top: 20px;
+    }
+
+    .form-section {
+      display: flex;
+      flex-direction: column;
+      margin-left: 20px;
+    }
+
+    .form-box {
+      border: 2px solid darkred;
+      padding: 20px;
+      border-radius: 10px;
+      background-color: #f9f9f9;
+      margin-left: 20px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+      margin-top: 25px;
+    }
+
+    .form-box.message-box {
+      padding-right: 40px;
+      padding-left: 40px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+      padding-bottom: 30px;
+      padding-top: 25px;
+    }
+
+    .nodecorate {
+      margin-left: 25px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <img src="https://logowik.com/content/uploads/images/chat3893.logowik.com.webp" alt="Logo">
+    <h1>Say something</h1>
+  </div>
+
+  <hr>
+
+  <div class="button-row">
+    <button>Ask Me</button>
+    <button>Answer Me</button>
+    <a href="messages.html" class="link-button">Messages</a>
+    <p class="love-text">YOU CAN TELL ME</p>
+  </div>
+
+  <hr><br><br>
+
+  <div class="video-form-container">
+    <img class="gif" src="https://i.pinimg.com/originals/a0/36/08/a03608803bcbfd757e8fc330972c21a8.gif" alt="Animated GIF">
+
+    <div class="form-column">
+      <form class="form-box login-box" action="welcome.html" method="get">
+        <div class="form-row">
+          <input type="text" placeholder="Username" name="username" required>
+          <button type="submit">Enter</button>
+        </div>
+
+        <label class="checkbox"
+               style="padding-top: 5px; color:#000;font-weight:normal;font-size: small; display:block; margin-top:10px;">
+          <input id="rememberMeChk" type="checkbox" name="RememberMe" value="true"> Remember me
+        </label>
+
+        <a class="nodecorate"
+           style="color:#816B82;font-weight:bold;margin-top:10px;display:inline-block;"
+           href="What is this for.html">
+           What is this for?
+        </a>
+      </form>
+
+      <div class="form-box message-box">
+        hi, welcome to my first HTML project.
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>

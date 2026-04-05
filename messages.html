@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Messages</title>
+  <style>
+    body {
+      font-family: 'Franklin Gothic';
+      background-color: #fff8f5;
+      margin: 2cm;
+    }
+    h1 {
+      color: darkred;
+      text-align: center;
+    }
+    .messages {
+      margin-top: 30px;
+      padding: 20px;
+      border: 2px solid darkred;
+      border-radius: 10px;
+      background-color: #ffe5dc;
+      box-shadow: 0 0 6px rgba(0,0,0,0.3);
+    }
+    .message-item {
+      font-size: 18px;
+      margin-bottom: 10px;
+      padding: 8px;
+      border-bottom: 1px solid #ccc;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Submitted Messages</h1>
+  <div class="messages" id="messagesBox"></div>
+
+  <script>
+    // Get the message from the URL query string
+    const params = new URLSearchParams(window.location.search);
+    const newMessage = params.get("Message");
+
+    // Retrieve existing messages from localStorage
+    let messages = JSON.parse(localStorage.getItem("messages")) || [];
+
+    // If a new message was submitted, add it
+    if (newMessage) {
+      messages.push(newMessage);
+      localStorage.setItem("messages", JSON.stringify(messages));
+    }
+
+    // Display all messages
+    const box = document.getElementById("messagesBox");
+    if (messages.length === 0) {
+      box.innerHTML = "<p>No messages yet.</p>";
+    } else {
+      box.innerHTML = messages.map(msg => `<div class="message-item">${msg}</div>`).join("");
+    }
+  </script>
+
+</body>
+</html>
